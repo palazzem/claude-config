@@ -30,10 +30,10 @@ One workflow takes a spec to pull requests under watch, whatever the number of l
 
 The session orchestrates: it holds the spec, the plan, and the reports, and never writes the plan or code.
 
-1. **Spec.** Stop without a spec issue, or when it is closed. Read it with `gh issue view <spec>`. Nothing is presented to the user before the hand-back. With a worktree `.claude/worktrees/<name>`, the run is in flight (see Resuming); without one, the plan happens in the main checkout, with no worktree.
+1. **Spec.** Stop without a spec issue, or when it is closed. Read it with `gh issue view <spec>`. Nothing is presented to the user before the hand-back. With a worktree `.claude/worktrees/<name>`, the run is in flight (see Resuming); without one, open it as the Run artifacts rule says.
 2. **Plan.** Invoke `agent-skills:planning-and-task-breakdown`. A `harness:planner` agent, briefed with `<spec>` and the plan and task list paths, writes the plan. Verify four things, and send what fails back to the same agent, resumed: every requirement is met by a task; no task does work the spec does not ask for; every boundary between adjacent layers has a row in the Boundaries table; every row's fact holds — the kinds are as stated, and an `outcome`'s consumer exists in the spec or the code.
 3. **Layers.** Bottom first, one at a time: a layer opens only when the checkpoint of the one below is ticked.
-   1. **Open.** Before the first layer, open the run's worktree and move `<run-dir>` into it as the Layers rule says. It is the run's only worktree. Open the layer's branch as One Layer or Several says.
+   1. **Open.** Open the layer's branch in the run's worktree as One Layer or Several says.
    2. **Build and simplify.** One `harness:layer-builder` agent per layer, never two at once. Brief it with the layer's branch, title, concern, tasks, and `<base>`; `<spec>`; the plan, task list, and PR body paths, all in `<run-dir>`; and any `harness:docs-researcher` report in hand. It builds, simplifies, and reports `DONE`, `SPLIT`, or `BLOCKED` (see Off the Straight Run).
    3. **Review.** One review, chosen by the layer's position (see Reviews).
    4. **Fix and tick.** See After a Review.
@@ -47,7 +47,7 @@ A stack of one is a stack in concept, but `gh-stack` needs two layers. This tabl
 
 | Step | One layer | Two or more |
 |---|---|---|
-| Open | The worktree's branch is the layer. | As the Layers rule says. When one layer becomes two — its builder reports `SPLIT` — `gh stack init <branch>` first adopts the worktree's branch as the bottom layer. |
+| Open | `git switch -c <branch>`: the worktree's branch is the layer. | As the Layers rule says. When one layer becomes two — its builder reports `SPLIT` — `gh stack init <branch>` first adopts the worktree's branch as the bottom layer. |
 | Publish | `git push -u origin <branch>`, then `gh pr create --base <trunk> --title "<title>" --body-file <body>`. | In the order the stacked-PR rule gives, with each layer's `<title>` and `<body>`. |
 
 ## Reviews
@@ -100,8 +100,8 @@ Stop for the user on a finding the builder disputes or cannot fix. A `NO-GO` alo
 
 | State | Then |
 |---|---|
-| No worktree `.claude/worktrees/<name>` | The run has not started. A plan in `<run-dir>` in the main checkout: verify it and go on from Layers. |
-| The worktree exists | It is in flight: find it with `git worktree list` and `EnterWorktree` with its path, never a second one. Continue, without asking again, at the first layer whose checkpoint is unticked. |
+| No worktree `.claude/worktrees/<name>` | The run has not started: begin at Spec. |
+| The worktree exists | It is in flight: find it with `git worktree list` and `EnterWorktree` with its path, never a second one. Continue, without asking again: with no plan in `<run-dir>`, from Plan; with a plan and the worktree's HEAD detached, verify the plan and go on from Layers; otherwise at the first layer whose checkpoint is unticked. |
 | That layer has unticked tasks | A fresh `harness:layer-builder` with the layer's brief builds them and simplifies; the run goes on from Review. |
 | That layer has every task ticked | Run its review and go on from After a Review. |
 | Every checkpoint ticked | With no PR, Publish. With a PR on the branch, Watch. |
@@ -138,5 +138,5 @@ Stop for the user on a finding the builder disputes or cannot fix. A `NO-GO` alo
 - [ ] The run shows one layer review per layer but the last and one final review, each briefed with its three inputs, the final review's three reviewers started in one turn.
 - [ ] After the last fix, the full test suite passed on every layer from the fixed one to the top.
 - [ ] Every PR is open and not a draft, with the plan's title and the body file's text; the top layer's body closes `<spec>`, and every other layer's names it.
-- [ ] No worktree existed before the first layer opened, `<run-dir>` is in the worktree and no longer in the main checkout, and `git log --name-only origin/<trunk>..<top>` and `git status --porcelain` show nothing under it.
+- [ ] The run opened its one worktree before its first artifact, wrote nothing in the main checkout, and `git log --name-only origin/<trunk>..<top>` and `git status --porcelain` show nothing under `<run-dir>`.
 - [ ] `harness:shepherd`'s monitor is armed, and the hand-back holds every item of step 6.
