@@ -1,9 +1,20 @@
 # Rule: SDLC Rules
 
 - Every tracked write in a repository — code, docs — happens in a fresh worktree on its own branch, never in the main checkout; it reaches `main` only through a PR.
-- A spec is a Claude Doc until I confirm it, then a GitHub issue labelled `spec`.
 - Plans, task lists, and PR bodies are agent artifacts in `.claude/runs/<name>/`, gitignored by each repository; they enter a PR only when I ask.
 - A PR handed to a human is ready for review, never a draft. Draft is only for a PR still in flight that needs no human action; convert it before asking anyone to look.
 - Users review and merge. Never approve, merge, or close a PR, push a tag, or push to a protected branch.
 - Never draft, file, or suggest a bug report or issue to an upstream project; I ask when one is needed.
 - Open questions and proposed follow-ups go in the chat summary. Each follow-up is discussed with me there; once I agree to it, it becomes an issue in the same session.
+
+## Spec
+
+- A spec is a Claude Doc named after the change, never `SPEC.md`: a capability map's module specs are its tabs, and its diagrams and charts are Docs widgets.
+- Before asking for confirmation, ask whether I want a simplification review. When I do, a fresh agent that receives only the doc reviews every requirement against one test: it stays only when this version's objective, one of its success criteria, or an open issue the spec names needs it. A requirement whose only consumers are its own tests, or failures nobody has reported, is a proposed cut. Each proposed cut is a doc comment anchored on that requirement, naming what it costs and why it fails the test; I answer in the thread, and an accepted cut is an edit to the doc.
+- My unambiguous yes in chat, once every comment thread is resolved, confirms a spec; it is the run's only approval.
+- On confirmation, the spec becomes a GitHub issue labelled `spec` — creating the label where the repository lacks it — titled with the spec's title, and the doc is deleted once the issue exists. The issue body is the doc's Markdown with each widget converted to a Mermaid block carrying the same nodes, edges, labels, and data; a widget no Mermaid diagram type carries comes to me before publishing. A spec over the 65,536-character issue body limit becomes a parent issue holding the capability map, with one sub-issue per module.
+- A spec written for an existing issue is a new issue whose body opens with `Solves #<n>`.
+- A spec issue is self-contained: its constraints and its exact verification loop — the commands in order and what passes — are written in it even where another spec repeats them; it never points at a parent or sibling issue for a rule.
+- A spec states each requirement and success criterion with the command, test, or observation that proves it, never the mechanism that meets it.
+- When a spec's open question is answered or an item is dropped, write the outcome into the body and delete the question or item without a trace.
+- `/plan`, `/build`, `/build auto`, and `harness:deliver` take the spec issue's number and read it with `gh issue view`; without one, stop and ask for it.
