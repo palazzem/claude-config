@@ -14,6 +14,7 @@ This file holds every place this configuration replaces an `agent-skills` plugin
 - Every success criterion names the command, test, or observation that proves it.
 - When a spec's open question is answered or an item is dropped, write the outcome into the body and delete the question or item without a trace.
 - A spec issue is self-contained: its constraints and its exact verification loop — the commands in order and what passes — are written in it even where another spec repeats them; it never points at a parent or sibling issue for a rule.
+- A spec states each requirement and its proof, never the mechanism that meets it.
 
 `/plan`, `/build`, `/build auto`, and `harness:deliver` take the spec issue's number as their argument and read it with `gh issue view`. Without one, stop and ask for it.
 
