@@ -7,3 +7,6 @@
 - Name a dependency by the interface the component consumes, never by what the other side does with it.
 - For a feature not yet deployed, design no transition: no compatibility fields, no defaults for an older peer, no deploy-order text.
 - Pin everything CI or an artifact build installs exactly: actions by commit SHA labelled with its release tag, toolchains by exact version, images by tag plus digest.
+- A `*.example` file is sectioned, alphabetical, without comments, and holds invented values only.
+- `required_version` is a floor with no upper bound, at or below both the Terraform CLI that CI runs and the one Dependabot's updater bundles.
+- Every tunable value of a state lives in one settings file, each with a comment on what it controls and how it is computed; modules take it as an input with no default, and names and contacts are tfvars with no default.
