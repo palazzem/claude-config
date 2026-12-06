@@ -12,6 +12,7 @@ This file holds every place this configuration replaces an `agent-skills` plugin
 - A spec written for an existing issue is a new issue whose body opens with `Solves #<n>`.
 - Delete the doc once the issue exists.
 - Every success criterion names the command, test, or observation that proves it.
+- When a spec's open question is answered or an item is dropped, write the outcome into the body and delete the question or item without a trace.
 
 `/plan`, `/build`, `/build auto`, and `harness:deliver` take the spec issue's number as their argument and read it with `gh issue view`. Without one, stop and ask for it.
 
