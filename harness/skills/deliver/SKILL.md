@@ -30,8 +30,8 @@ One workflow takes a spec to pull requests under watch, whatever the number of l
 
 The session orchestrates: it holds the spec, the plan, and the reports, and never writes the plan or code.
 
-1. **Spec.** Stop without a spec issue, or when it is closed. Read it with `gh issue view <spec>`. Nothing is presented to the user before the hand-back. With a worktree `.claude/worktrees/<name>`, the run is in flight (see Resuming); without one, open it as the Run artifacts rule says.
-2. **Plan.** Invoke `agent-skills:planning-and-task-breakdown`. A `harness:planner` agent, briefed with `<spec>` and the plan and task list paths, writes the plan. Verify four things, and send what fails back to the same agent, resumed: every requirement is met by a task; no task does work the spec does not ask for; every boundary between adjacent layers has a row in the Boundaries table; every row's fact holds — the kinds are as stated, and an `outcome`'s consumer exists in the spec or the code.
+1. **Spec.** Stop without a spec issue, or when it is closed. Read it with `gh issue view <spec>`. Nothing is presented to the user before the hand-back, except the two stops of step 2. With a worktree `.claude/worktrees/<name>`, the run is in flight (see Resuming); without one, open it as the Run artifacts rule says.
+2. **Plan.** Invoke `agent-skills:planning-and-task-breakdown`. A `harness:planner` agent, briefed with `<spec>` and the plan and task list paths, writes the plan. Verify four things, and send what fails back to the same agent, resumed: every requirement is met by a task; no task does work the spec does not ask for; every boundary between adjacent layers has a row in the Boundaries table; every row's fact holds — the kinds are as stated, and an `outcome`'s consumer exists in the spec or the code. Stop and put the question to the user, before any layer opens, in two cases: the plan or the spec conflicts with what the code, the platform, or its documentation shows; or the plan adds a component — a layer, a tool, a module, a resource — the spec does not define. State the conflict or the component, what each way forward changes, and a recommendation. The same two stops hold while layers are built, whoever finds the case: a builder, a reviewer, or the session.
 3. **Layers.** Bottom first, one at a time: a layer opens only when the checkpoint of the one below is ticked.
    1. **Open.** Open the layer's branch in the run's worktree as One Layer or Several says.
    2. **Build and simplify.** One `harness:layer-builder` agent per layer, never two at once. Brief it with the layer's branch, title, concern, tasks, and `<base>`; `<spec>`; the plan, task list, and PR body paths, all in `<run-dir>`; and any `harness:docs-researcher` report in hand. It builds, simplifies, and reports `DONE`, `SPLIT`, or `BLOCKED` (see Off the Straight Run).
@@ -93,7 +93,7 @@ Stop for the user on a finding the builder disputes or cannot fix. A `NO-GO` alo
 | `BLOCKED` on a documentation lookup | Run a `harness:docs-researcher` agent with the library, version, and question; resume the builder with its report. |
 | `BLOCKED` on a change that belongs to a lower layer | Make it there with steps 1 to 4 of After a Review, return to the builder's branch, and resume the builder. |
 | `BLOCKED` on anything else | Put its question to the user; resume the builder with the answer. |
-| The builder reports deviations from the plan | Not a stop. |
+| The builder reports deviations from the plan | Not a stop, unless a deviation is one of the two stops of step 2. |
 | A layer is added after the final review | Publish it with no review and name it in the hand-back. |
 
 ## Resuming
@@ -126,7 +126,9 @@ Stop for the user on a finding the builder disputes or cannot fix. A `NO-GO` alo
 ## Red Flags
 
 - A second worktree, or two `harness:layer-builder` agents running at once.
-- The plan presented to the user, or a wait for approval after the spec's confirmation.
+- The plan presented to the user for approval, or a wait for approval after the spec's confirmation.
+- A layer, tool, module, or resource the spec does not define, planned or built without the user's answer.
+- A conflict between the spec and what the code, the platform, or its documentation shows, settled by the session alone.
 - A range ending in `HEAD` or starting at the local trunk.
 - `gh stack submit` for a layer of more than one commit.
 

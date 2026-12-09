@@ -118,7 +118,7 @@ Report first, cleanup second — always both. Cleanup ignores every failure, so 
 
 ## Red Flags
 
-- `gh pr ready`, `gh pr review --approve`, `gh pr merge`, or `gh pr close` from the session.
+- `gh pr ready`, `gh pr review --approve`, or `gh pr merge` from the session.
 - A post on the PR without `<!-- claude -->` as its first line.
 - `gh api` or `gh pr view` polling written inline; an arm whose watermark is not the one the last `baseline` or monitor printed; an arm after a `baseline` that exited nonzero.
 - A hand-written `gh api` read to catch up on threads left before the session started — `baseline` prints them.
