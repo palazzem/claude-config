@@ -8,7 +8,7 @@ This file holds every place this configuration replaces an `agent-skills` plugin
 
 The command that writes a run's first artifact — `/plan`, `/build`, `/build auto`, or `harness:deliver` — first opens the run's worktree from the main checkout: `git fetch origin`, `git worktree add --detach .claude/worktrees/<name> origin/<trunk>`, then `EnterWorktree` with its path. It is the run's only worktree, its HEAD stays detached until the bottom layer opens, and nothing of the run is written in the main checkout.
 
-- Plan → `<run-dir>/plan.md`. Replaces `tasks/plan.md`. It is never presented for approval: the session verifies it against the spec and the run goes on.
+- Plan → `<run-dir>/plan.md`. Replaces `tasks/plan.md`. It is never presented for approval: the session verifies it against the spec and the run goes on. The run stops, and the session puts the question to the user, when the plan or the spec conflicts with what the code, the platform, or its documentation shows, or when the plan adds a component the spec does not define.
 - Task list → `<run-dir>/todo.md`. Replaces `tasks/todo.md` as the task list target.
 - PR body → `<run-dir>/pr/<branch>.md`, one per layer, written when the layer is built, filling the repository's pull request template.
 - `tasks/` is never created or written by these commands; in `~/.claude` it is Claude Code's own state directory.
@@ -49,7 +49,7 @@ The plan ends with a **Boundaries** table, one row per boundary between adjacent
 ## `/build auto`
 
 - The spec requirement is satisfied by the spec issue given. `SPEC.md`, `docs/SPEC.md`, and `spec/` are not consulted; when the issue is missing or closed, stop and tell the user to run `/spec`.
-- The single checkpoint is the spec's confirmation: the plan is not presented.
+- The single checkpoint is the spec's confirmation: the plan is not presented, except for the two stops the Run artifacts section names.
 - The clean-baseline check runs in the worktree; anything uncommitted there stops the run.
 - The plan is not committed before the first task: artifacts never enter a PR.
 
