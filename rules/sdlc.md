@@ -14,7 +14,12 @@
 - My unambiguous yes in chat, once every comment thread is resolved, confirms a spec; it is the run's only approval.
 - On confirmation, the spec becomes a GitHub issue labelled `spec` — creating the label where the repository lacks it — titled with the spec's title, and the doc is deleted once the issue exists. The issue body is the doc's Markdown with each widget converted to a Mermaid block carrying the same nodes, edges, labels, and data; a widget no Mermaid diagram type carries comes to me before publishing. A spec over the 65,536-character issue body limit becomes a parent issue holding the capability map, with one sub-issue per module.
 - A spec written for an existing issue is a new issue whose body opens with `Solves #<n>`.
+- A capability map's modules are specified and built one at a time, in build order. I review one tab; on my yes it becomes a `spec` issue that is a real sub-issue of the map's issue (`gh issue create --parent <n>`), never linked by `Solves`, and its tab is deleted at once. The doc goes when its last tab is published.
+- From publication on, the issue is the spec's only copy: every later change or decision, found while building or in review, is written straight into the issue, never back into a doc.
+- A module is built, merged and applied before the next tab is reviewed, and what its build changed or decided is carried into every remaining tab first.
+- The map's issue holds only the capability map, the build order and the links to its module issues; a module's details live only in its own spec.
 - A spec issue is self-contained: its constraints and its exact verification loop — the commands in order and what passes — are written in it even where another spec repeats them; it never points at a parent or sibling issue for a rule.
 - A spec states each requirement and success criterion with the command, test, or observation that proves it, never the mechanism that meets it.
 - When a spec's open question is answered or an item is dropped, write the outcome into the body and delete the question or item without a trace.
+- A spec recommends whether its implementation needs a change in `docs/architecture/` or an ADR, and why; I decide.
 - `/plan`, `/build`, `/build auto`, and `harness:deliver` take the spec issue's number and read it with `gh issue view`; without one, stop and ask for it.
