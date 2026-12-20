@@ -9,7 +9,7 @@
 
 ## Reviews
 
-- Every layer goes through `harness:review-layer`, its security review included, before it is pushed: whatever its tree, and also when it joins a stack already published.
+- Every layer goes through a review cycle before it is pushed, whatever its tree, and also when it joins a stack already published: a from-scratch assessment, then a simplification review and a code review, then a security review, with the findings fixed after each step. The session runs the cycle by following the `harness:review-layer` skill, which sets the order and what each reviewer is told; it is not an agent.
 - Once every layer of the work has ended its cycle, the session pushes, without waiting for my answer. In the same turn as it opens the PR, it leaves a GitHub line comment wherever my decision is needed: a security concern, a follow-up, or a tradeoff it made. I answer there or in the chat, which gets the same as a short summary in plain words.
 - The cycle runs once. When its findings are handled, no agent reviews that layer again unless I ask, whatever changes it afterwards: my feedback, a CI fix, or a rebase. Before each later push the session runs the full test suite and the linters, and it keeps the PR body current with `gh pr edit --body-file`.
 - A secret or personal data found in a commit is removed from the branch's history, never by a later commit.
