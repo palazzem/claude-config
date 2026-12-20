@@ -34,6 +34,7 @@
     }
   },
   "feedbackDrafts": "off",
+  "spinnerTipsEnabled": false,
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-5": {
@@ -84,6 +85,7 @@
   "timeFormat": "12-hour",
   "skipWorkflowUsageWarning": true,
   "verbose": false,
+  "autoCompactEnabled": true,
   "idleCompaction": false,
   "switchModelsOnFlag": false,
   "autoContinueAtUsageLimit": true,
@@ -91,5 +93,6 @@
   "crossSessionInbound": "refuse",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "useAutoModeDuringPlan": true
+  "useAutoModeDuringPlan": true,
+  "precomputeCompactionEnabled": false
 }
