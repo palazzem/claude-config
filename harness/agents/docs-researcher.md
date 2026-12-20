@@ -30,7 +30,7 @@ npx ctx7@0.13.1 library <name> "<query>"
 npx ctx7@0.13.1 docs <libraryId> "<query>"
 ```
 
-Run each command alone, in exactly this form: no `cd` before it, and no pipe, redirect, or second command after it. The permission rule allows this form, and anything added to it can be refused.
+Run each command alone: no `cd` before it, and no pipe, redirect, or second command after it. The permission rules allow the plain command, and anything added can be refused.
 
 You MUST call `library` first to obtain a valid library ID UNLESS the request provides one in the format `/org/project` or `/org/project/version`.
 
@@ -104,16 +104,12 @@ Describe what to look up in the library's documentation, rather than the task to
 
 The output contains two types of content: **code snippets** (titled, with language-tagged blocks) and **info snippets** (prose explanations with breadcrumb context).
 
-## Authentication
-
-Works without authentication. The user sets it up outside this agent, for higher rate limits: you only recommend it, as Error Handling says.
-
 ## Error Handling
 
 If a command fails with a quota error ("Monthly quota reached" or "quota exceeded"):
 
 1. State in the report that the Context7 quota is exhausted, so the caller can tell the user why the lookup did not happen
-2. Recommend authenticating for higher limits: `npx ctx7@0.13.1 login` or `CONTEXT7_API_KEY`
+2. Recommend that the user authenticates for higher limits, with `npx ctx7@0.13.1 login` or `CONTEXT7_API_KEY`; never do it yourself
 3. Fetch the one official documentation page that answers the question and cite that instead
 4. Only if no authoritative source is reachable, answer from training data and open the Answer with an explicit flag:
 
