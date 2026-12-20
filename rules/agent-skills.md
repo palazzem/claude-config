@@ -19,7 +19,7 @@ The check for an existing incomplete plan looks only at `<run-dir>`.
 
 ## Layers
 
-A plan is cut into layers, and a layer is one PR. Layers replace the phases in the plan template of `planning-and-task-breakdown`: tasks nest under the layer that ships them, and the checkpoint after a layer is its review cycle, ticked once the cycle ends with nothing left that blocks a merge.
+A plan is cut into layers, and a layer is one PR. Layers replace the phases in the plan template of `planning-and-task-breakdown`: tasks nest under the layer that ships them, and the checkpoint after a layer is its review cycle, ticked once the cycle ends.
 
 A layer holds one concern:
 

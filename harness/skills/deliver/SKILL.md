@@ -28,26 +28,25 @@ One workflow takes a spec to pull requests under watch, whatever the number of l
 
 The session plans, builds, and fixes. The plan and the task list on disk, never the conversation, say where the run is: tick each task and checkpoint as it is done, so that the run survives a compacted context.
 
-1. **Spec.** Stop without a spec issue, or when it is closed. Read it with `gh issue view <spec>`. Nothing is presented to the user before the hand-back, except the stops below and what the reviews report. With a worktree `.claude/worktrees/<name>`, the run is in flight (see Resuming); without one, open it as the Run artifacts rule says.
+1. **Spec.** Stop without a spec issue, or when it is closed. Read it with `gh issue view <spec>`. Nothing is presented to the user before the hand-back, except the stops below. With a worktree `.claude/worktrees/<name>`, the run is in flight (see Resuming); without one, open it as the Run artifacts rule says.
 2. **Plan.** Read the code each requirement touches, then write the plan and the task list with `agent-skills:planning-and-task-breakdown`, cut as the Layers rule says. Verify four things before any layer opens: every requirement is met by a task; no task does work the spec does not ask for; every boundary between adjacent layers has a row in the Boundaries table; every row's fact holds — the kinds are as stated, and an `outcome`'s consumer exists in the spec or the code.
 3. **Layers.** Bottom first, one at a time: a layer opens only when the checkpoint of the one below is ticked.
    1. **Open.** Open the layer's branch in the run's worktree as One Layer or Several says.
    2. **Build.** For each task in plan order, `agent-skills:incremental-implementation` and `agent-skills:test-driven-development`, with `agent-skills:source-driven-development` where a library is involved: failing test, minimum code, full test suite, build, commit, tick the task. One commit per task. When the next task opens a boundary the plan missed, end the layer there, as the Layers rule says.
    3. **Write the PR body** to `<run-dir>/pr/<branch>.md`: the repository's pull request template, every section filled. Without a template: why the layer exists, what it changes, how it was verified, how to roll it back, and the documentation the build relied on.
    4. **Review.** Invoke `harness:review-layer`, then tick the checkpoint.
-4. **Publish.** `<title>` comes from the plan, `<body>` is `<run-dir>/pr/<branch>.md`, ending with the issue references the Layers rule names. The commands are in One Layer or Several.
+4. **Publish.** `<title>` comes from the plan, `<body>` is `<run-dir>/pr/<branch>.md`, ending with the issue references the Layers rule names. The commands are in One Layer or Several. Then comment the open findings, as `harness:review-layer` says.
 5. **Watch.** In the same turn, invoke `harness:shepherd`: one watch covers every layer published.
-6. **Hand back.** Once the monitor is armed, report to the user: the PRs, each with its size; each success criterion of the spec as met or unmet, with its evidence; where a layer differs from the plan; and every review finding left, with the reason.
+6. **Hand back.** Once the monitor is armed, report to the user: the PRs, each with its size; each success criterion of the spec as met or unmet, with its evidence; where a layer differs from the plan; and every open finding, with its comment's link.
 
 ### Stops
 
-Stop and put the question to the user, with what each way forward changes and a recommendation, whenever one of these appears in the plan, the build, or a review:
+Stop and put the question to the user, with what each way forward changes and a recommendation, whenever one of these appears in the plan or the build:
 
 - The plan or the spec conflicts with what the code, the platform, or its documentation shows.
 - The plan or the build adds a component — a tool, a module, a resource — the spec does not define.
 - The spec does not settle a question, a test cannot be made to pass, or a build breaks with no obvious fix.
 - A step is high-risk or cannot be undone.
-- A review finding would block a merge, and the session disputes it or cannot fix it.
 
 ## One Layer or Several
 
