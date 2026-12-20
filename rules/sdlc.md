@@ -7,6 +7,11 @@
 - Never draft, file, or suggest a bug report or issue to an upstream project; I ask when one is needed.
 - Open questions and proposed follow-ups go in the chat summary. Each follow-up is discussed with me there; once I agree to it, it becomes an issue in the same session.
 
+## Reviews
+
+- Every layer, whatever its tree, goes through `harness:review-layer` once, before its PR is published, and is never pushed for review without it. Once the PR is published, no agent reviews its code unless I ask, whatever changes it: my feedback, a CI fix, a rebase, or a new layer. The session still runs the checks before it pushes, and rewrites the body with `gh pr edit --body-file`.
+- Before anything is pushed, I get a short summary in plain words of every security finding of medium severity or above, each fixed or left with its reason, none set apart as accepted; the push does not wait for an answer. Never the full report, a low or informational finding, or a reference code.
+
 ## Spec
 
 - A spec is a Claude Doc named after the change, never `SPEC.md`: a capability map's module specs are its tabs, and its diagrams and charts are Docs widgets.
