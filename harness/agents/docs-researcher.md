@@ -106,15 +106,7 @@ The output contains two types of content: **code snippets** (titled, with langua
 
 ## Authentication
 
-Works without authentication. For higher rate limits:
-
-```bash
-# Option A: environment variable
-export CONTEXT7_API_KEY=your_key
-
-# Option B: OAuth login
-npx ctx7@0.13.1 login
-```
+Works without authentication. The user sets it up outside this agent, for higher rate limits: you only recommend it, as Error Handling says.
 
 ## Error Handling
 
