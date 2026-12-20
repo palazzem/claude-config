@@ -4,7 +4,7 @@ This file holds every place this configuration replaces an `agent-skills` plugin
 
 ## Run artifacts
 
-`<run-dir>` is `.claude/runs/<name>/` inside the run's worktree `.claude/worktrees/<name>`, `<name>` the spec issue's title in kebab-case. Agents write and read it; it is never presented to the user, staged, committed, or included in a PR. A run is in flight when its worktree exists.
+`<run-dir>` is `.claude/runs/<name>/` inside the run's worktree `.claude/worktrees/<name>`, `<name>` the spec issue's title in kebab-case, or, for work without a spec, the change's short name in kebab-case. Agents write and read it; it is never presented to the user, staged, committed, or included in a PR. A run is in flight when its worktree exists.
 
 The command that writes a run's first artifact — `/plan`, `/build`, `/build auto`, or `harness:deliver` — first opens the run's worktree from the main checkout: `git fetch origin`, `git worktree add --detach .claude/worktrees/<name> origin/<trunk>`, then `EnterWorktree` with its path. It is the run's only worktree, its HEAD stays detached until the bottom layer opens, and nothing of the run is written in the main checkout.
 
@@ -40,7 +40,7 @@ The plan ends with a **Boundaries** table, one row per boundary between adjacent
 
 - A plan with more than one layer always ships as a `gh-stack` stack, bottom first in dependency order — never one branch carrying several concerns. A single layer ships from the worktree's own branch.
 - `/build` and `/build auto` open the bottom layer's branch in the run's worktree before its first task: `git switch -c <branch>`. They commit each task on its layer's branch. In a stack, `gh stack init <branch>` adopts the bottom layer's branch and `gh stack add <branch>` opens each layer above it, before that layer's first task.
-- The build cuts again only where it finds a boundary the plan missed: the layer ends before the task that opens one, the tasks left become the layer directly above, and the plan gets that layer and its row in the Boundaries table.
+- The stack is cut again on two occasions only: the build finds a boundary the plan missed, and the layer ends before the task that opens it; or the from-scratch assessment finds code that belongs in another layer. The plan, when there is one, gets each new layer and its row in the Boundaries table.
 - Size is measured, `git diff --shortstat <base>...HEAD` against the branch the layer builds on, and reported in the hand-back. It never cuts.
 - A review that still finds a layer too large, or holding two concerns, goes to the user: an oversized PR is an exception.
 - The top layer's PR body ends with `Closes #<spec>`, plus `Closes #<n>` for the issue the spec solves; every other layer's ends with `Part of #<spec>`. Both issues close when the whole stack reaches the trunk.

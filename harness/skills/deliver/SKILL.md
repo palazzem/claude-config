@@ -33,9 +33,8 @@ The session plans, builds, and fixes. The plan and the task list on disk, never 
 3. **Layers.** Bottom first, one at a time: a layer opens only when the checkpoint of the one below is ticked.
    1. **Open.** Open the layer's branch in the run's worktree as One Layer or Several says.
    2. **Build.** For each task in plan order, `agent-skills:incremental-implementation` and `agent-skills:test-driven-development`, with `agent-skills:source-driven-development` where a library is involved: failing test, minimum code, full test suite, build, commit, tick the task. One commit per task. When the next task opens a boundary the plan missed, end the layer there, as the Layers rule says.
-   3. **Simplify.** Apply `agent-skills:code-simplification` to `git diff <base>...<branch>`, running the tests after each change, and commit the result apart from the tasks.
-   4. **Write the PR body** to `<run-dir>/pr/<branch>.md`: the repository's pull request template, every section filled. Without a template: why the layer exists, what it changes, how it was verified, how to roll it back, and the documentation the build relied on.
-   5. **Review.** Invoke `harness:review-layer`, then tick the checkpoint.
+   3. **Write the PR body** to `<run-dir>/pr/<branch>.md`: the repository's pull request template, every section filled. Without a template: why the layer exists, what it changes, how it was verified, how to roll it back, and the documentation the build relied on.
+   4. **Review.** Invoke `harness:review-layer`, then tick the checkpoint.
 4. **Publish.** `<title>` comes from the plan, `<body>` is `<run-dir>/pr/<branch>.md`, ending with the issue references the Layers rule names. The commands are in One Layer or Several.
 5. **Watch.** In the same turn, invoke `harness:shepherd`: one watch covers every layer published.
 6. **Hand back.** Once the monitor is armed, report to the user: the PRs, each with its size; each success criterion of the spec as met or unmet, with its evidence; where a layer differs from the plan; and every review finding left, with the reason.
@@ -45,7 +44,7 @@ The session plans, builds, and fixes. The plan and the task list on disk, never 
 Stop and put the question to the user, with what each way forward changes and a recommendation, whenever one of these appears in the plan, the build, or a review:
 
 - The plan or the spec conflicts with what the code, the platform, or its documentation shows.
-- The plan or the build adds a component — a layer, a tool, a module, a resource — the spec does not define. A layer cut at a boundary the plan missed is not one.
+- The plan or the build adds a component — a layer, a tool, a module, a resource — the spec does not define. A layer cut again as the Layers rule allows is not one.
 - The spec does not settle a question, a test cannot be made to pass, or a build breaks with no obvious fix.
 - A step is high-risk or cannot be undone.
 
@@ -58,8 +57,6 @@ A stack of one is a stack in concept, but `gh-stack` needs two layers. This tabl
 | Open | `git switch -c <branch>`: the worktree's branch is the layer. | As the Layers rule says. When one layer becomes two, `gh stack init <branch>` first adopts the worktree's branch as the bottom layer. |
 | Publish | `git push -u origin <branch>`, then `gh pr create --base <trunk> --title "<title>" --body-file <body>`. | In the order the stacked-PR rule gives, with each layer's `<title>` and `<body>`. |
 
-A change that belongs to a lower layer is made there: `gh stack checkout <branch>`, commit, `gh stack rebase --upstack --no-trunk`, then the full test suite on that layer and on every layer above it. A conflict follows the `gh-stack:gh-stack` skill's conflict workflow.
-
 ## Resuming
 
 | State | Then |
@@ -67,7 +64,7 @@ A change that belongs to a lower layer is made there: `gh stack checkout <branch
 | No worktree `.claude/worktrees/<name>` | The run has not started: begin at Spec. |
 | The worktree exists | It is in flight: find it with `git worktree list` and `EnterWorktree` with its path, never a second one. Continue, without asking again: with no plan in `<run-dir>`, from Plan; with a plan and the worktree's HEAD detached, verify the plan and go on from Layers; otherwise at the first layer whose checkpoint is unticked. |
 | That layer has unticked tasks | Build them, and go on from there. |
-| That layer has every task ticked | Go on from the first of Simplify, Write the PR body, and Review that is not finished. |
+| That layer has every task ticked | With no PR body file, write it. Then Review. |
 | Every checkpoint ticked | With no PR, Publish. With a PR on the branch, Watch. |
 
 ## Common Rationalizations
@@ -93,7 +90,7 @@ A change that belongs to a lower layer is made there: `gh stack checkout <branch
 
 - [ ] The plan was verified against the spec before the first layer opened.
 - [ ] Every boundary between adjacent layers has a row in the plan's Boundaries table, the rows added during the build included, and no layer was cut on size.
-- [ ] Every layer has a ticked checkpoint and a PR body file, and `git log --oneline <base>..<branch>` shows only its tasks, its simplification, and its fixes.
+- [ ] Every layer has a ticked checkpoint and a PR body file, and `git log --oneline <base>..<branch>` shows only its tasks and its fixes.
 - [ ] After the last fix, the full test suite passed on every layer from the fixed one to the top.
 - [ ] Every PR is open and not a draft, with the plan's title and the body file's text; the top layer's body closes `<spec>`, and every other layer's names it.
 - [ ] The run opened its one worktree before its first artifact, wrote nothing in the main checkout, and `git log --name-only origin/<trunk>..<branch>` on the top layer and `git status --porcelain` show nothing under `<run-dir>`.

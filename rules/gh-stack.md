@@ -5,3 +5,5 @@
 Ship a stack in this order: `gh stack push`; per layer, bottom-up, `gh pr create --head <layer> --base <layer-below or trunk> --title "<title>" --body-file <file>`; then `gh stack link <bottom> … <top>`, which groups the existing PRs and creates nothing; verify with `gh stack view --json`. Use `gh stack submit --auto --open` only when every layer is exactly one commit.
 
 After a layer of a published stack merges, push nothing: GitHub restacks the layers above. Fetch, reset each local layer to its remote, and rebase only to follow a trunk change from outside the stack or to fix a conflict GitHub reports.
+
+A change is made on the layer that owns the code: `gh stack checkout <layer>`, commit, `gh stack rebase --upstack --no-trunk`, resolving a conflict with the `gh-stack:gh-stack` skill's conflict workflow, then the full test suite on that layer and on every layer above it.

@@ -11,14 +11,14 @@ Agents review a layer once, between its last commit and its pull request. The or
 
 ## When to Use
 
-- A layer is written, its tests pass, and its pull request is not published. With several layers, bottom first: a layer's cycle ends before the next one's starts.
-- Not after publication: a human is the reviewer from then on. The user's feedback, a failed check, or a rebase is fixed and tested, never reviewed again, unless the user asks. A request for one review runs that one alone, with its fixes.
+- A layer is written, its tests pass, its PR body file is written, and its pull request is not published. With several layers, bottom first: a layer's cycle ends before the next one's starts.
+- Not after publication, unless the user asks. A request for one review runs that one alone, with its fixes.
 
 ## Workflow
 
-`<branch>` is the layer and `<base>` the branch it builds on. The session starts every reviewer itself and makes every fix.
+`<branch>` is the layer and `<base>` the branch it builds on. The session starts every reviewer itself and makes every fix. As each review ends, its findings fixed, the session writes in the PR body file that it ran, what it changed, and what was left and why; a cycle that was interrupted goes on from the first review the body does not name.
 
-1. **Assess.** One from-scratch assessment answers a single question: is this what it would be if designed from scratch today, with its logic and components shared wherever another page, route, or component could use them, given what the repository already has? It reports where the layer is not, and what the shared form would be. Rewrite the layer on its findings, moving code to a layer below, adding a layer, or cutting the stack again where they call for it.
+1. **Assess.** One from-scratch assessment answers a single question: is this what it would be if designed from scratch today, with its logic and components shared wherever another part of the repository could use them, given what the repository already has? It reports where the layer is not, and what the shared form would be. Rewrite the layer on its findings, moving code to a layer below, adding a layer, or cutting the stack again where they call for it.
 2. **Review.** One simplification review, which applies `agent-skills:code-simplification`, and one code review, started in one turn. Fix their findings.
 3. **Secure.** One security review. Fix its findings.
 
@@ -36,12 +36,7 @@ A reviewer receives these and nothing else — never the session's reasoning, it
 
 ### Fixing findings
 
-Each finding is fixed, or left with the reason. A finding that removes code, a dependency, or a configuration entry with no loss of what the work requires is fixed whatever its severity.
-
-1. Commit the fix on the layer that owns the code.
-2. Below the top of a stack: `gh stack rebase --upstack --no-trunk`, then return to the layer.
-3. Run the full test suite on the layer fixed and on every layer above it.
-4. Write what the review changed, and what was left and why, in the layer's PR body. A cycle that was interrupted goes on from the first review the body does not name.
+Each finding is fixed, or left with the reason. A finding that removes code, a dependency, or a configuration entry with no loss of what the work requires is fixed whatever its severity. The fix is committed on the layer that owns the code, as the stacked-PR rule says, and the full test suite runs after it.
 
 ## Common Rationalizations
 
@@ -57,10 +52,9 @@ Each finding is fixed, or left with the reason. A finding that removes code, a d
 - A review started on a published pull request without the user's request.
 - The same review run twice on one layer.
 - A range ending in `HEAD`.
-- A reviewer asked to start agents, or to run a skill that does.
 
 ## Verification
 
 - [ ] Four agents ran on the layer, one per review, each briefed with the range and the read-only line.
-- [ ] Every finding is fixed in a commit or left with its reason, and the PR body says which.
+- [ ] Every finding is fixed or left with its reason, and the PR body names each review that ran and what it changed.
 - [ ] The full test suite passed after the last fix, on the layer and on every layer above it.

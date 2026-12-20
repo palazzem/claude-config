@@ -17,6 +17,8 @@ A versioned `~/.claude` that turns Claude Code into a disciplined engineer. Its 
     │                                 │
   GATE       /ship                    ┘
     │
+  CYCLE      /harness:review-layer    ── harness
+    │
   STACK      /gh-stack:gh-stack       ── gh-stack
     │
   WATCH      /harness:shepherd        ── harness
@@ -106,7 +108,7 @@ For that session it replaces the installed `harness`, in any project. Run `/relo
 | What you're doing | Command | Key principle |
 | --- | --- | --- |
 | Define what to build | `/spec` | Spec before code |
-| Run everything after `/spec` in one pass | `/harness:deliver` | Build, simplify, and review once per PR |
+| Run everything after `/spec` in one pass | `/harness:deliver` | Build and review once per PR |
 | Review a PR's change before it is published | `/harness:review-layer` | Agents review once, then a human does |
 | Plan how to build it | `/plan` | One PR per concern, atomic tasks |
 | Build incrementally | `/build` | One slice at a time |
@@ -135,7 +137,7 @@ Skills also activate on their own: a build task that touches a library is checke
 │   ├── agents/
 │   │   └── docs-researcher.md         # One documentation question per call, Context7-backed, quoted and cited
 │   └── skills/
-│       ├── deliver/                   # Spec to published PRs: per-layer plan, build, simplify, review
+│       ├── deliver/                   # Spec to published PRs: one plan, then build and review per layer
 │       ├── review-layer/              # The one cycle of agent reviews a layer gets before its PR is published
 │       ├── shepherd/                  # Watch an open PR and every open layer of its stack until a human merges or closes them
 │       ├── inference-tracing/         # Trace another session's transcripts into a timing report, published as an Artifact
