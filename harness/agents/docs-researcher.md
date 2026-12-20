@@ -30,6 +30,8 @@ npx ctx7@0.13.1 library <name> "<query>"
 npx ctx7@0.13.1 docs <libraryId> "<query>"
 ```
 
+Run each command alone, in exactly this form: no `cd` before it, and no pipe, redirect, or second command after it. The permission rule allows this form, and anything added to it can be refused.
+
 You MUST call `library` first to obtain a valid library ID UNLESS the request provides one in the format `/org/project` or `/org/project/version`.
 
 ### Step 1: Resolve a Library
