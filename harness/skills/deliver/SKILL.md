@@ -35,9 +35,9 @@ The session plans, builds, and fixes. The plan and the task list on disk, never 
    2. **Build.** For each task in plan order, `agent-skills:incremental-implementation` and `agent-skills:test-driven-development`, with `agent-skills:source-driven-development` where a library is involved: failing test, minimum code, full test suite, build, commit, tick the task. One commit per task. When the next task opens a boundary the plan missed, end the layer there, as the Layers rule says.
    3. **Write the PR body** to `<run-dir>/pr/<branch>.md`: the repository's pull request template, every section filled. Without a template: why the layer exists, what it changes, how it was verified, how to roll it back, and the documentation the build relied on.
    4. **Review.** Invoke `harness:review-layer`, then tick the checkpoint.
-4. **Publish.** `<title>` comes from the plan, `<body>` is `<run-dir>/pr/<branch>.md`, ending with the issue references the Layers rule names. The commands are in One Layer or Several. Then comment the open findings, as `harness:review-layer` says.
+4. **Publish.** `<title>` comes from the plan, `<body>` is `<run-dir>/pr/<branch>.md`, ending with the issue references the Layers rule names. The commands are in One Layer or Several. Then leave the line comments `harness:review-layer` asks for.
 5. **Watch.** In the same turn, invoke `harness:shepherd`: one watch covers every layer published.
-6. **Hand back.** Once the monitor is armed, report to the user: the PRs, each with its size; each success criterion of the spec as met or unmet, with its evidence; where a layer differs from the plan; and every open finding, with its comment's link.
+6. **Hand back.** Once the monitor is armed, report to the user: the PRs, each with its size; each success criterion of the spec as met or unmet, with its evidence; where a layer differs from the plan; and every line comment that waits for their decision.
 
 ### Stops
 

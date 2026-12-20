@@ -21,7 +21,7 @@ Agents review a layer once, between its last commit and its pull request. The or
 1. **Assess.** One from-scratch assessment answers a single question: is this what it would be if designed from scratch today, with its logic and components shared wherever another part of the repository could use them, given what the repository already has? It reports where the layer is not, and what the shared form would be. Rewrite the layer on its findings. Code that belongs below goes to a new layer, or to one whose cycle has not ended, never to one whose cycle has: its reviews would not read it.
 2. **Review.** One simplification review, which applies `agent-skills:code-simplification`, and one code review, started in one turn. Fix their findings.
 3. **Secure.** One security review. Fix its findings.
-4. **Report.** Once every layer of the work has ended its cycle, push, publish, and report what is left open (see Open findings).
+4. **Publish.** Once every layer of the work has ended its cycle, push and open the pull requests. In the same turn, leave a GitHub line comment wherever the user's decision is needed: a security concern, a follow-up, or a tradeoff made. It says what it is, why it matters, and a recommendation, marked as `harness:shepherd` says under Posting on the PR. A vulnerability in code already on the trunk goes to the chat instead.
 
 A layer that step 1 adds gets a cycle of its own, before the cycle of the layer above it goes on.
 
@@ -39,22 +39,6 @@ A reviewer receives these and nothing else — never the session's reasoning, it
 
 Each finding is fixed, or left with the reason. One that would block a merge is fixed, and is left only when the session disputes it or cannot fix it. A finding that removes code, a dependency, or a configuration entry with no loss of what the work requires is fixed whatever its severity. The fix is committed on the layer that owns the code, as the stacked-PR rule says, and the full test suite runs after it. A layer whose cycle has ended takes corrections only; a fix that adds behaviour there goes to a new layer.
 
-### Open findings
-
-A finding is open when it was left and it blocks the merge, needs the user's decision, or is a security finding of medium severity or above. The user answers it on the pull request, where any agent that takes over the work reads the answer.
-
-1. Before publication, name each one in the PR body, under the template's section for open findings or an `## Open findings` section: the file and the line, what is wrong, whether it blocks the merge, and the answer needed. "None." when there is none.
-2. In the same turn as the publication, and before the watch is armed, comment each one on its line, in the pull request of the layer that owns the code: what is wrong, what it can cause, why it was left, and the question to answer, with a recommendation.
-
-   ```bash
-   gh api repos/{owner}/{repo}/pulls/<number>/comments -f commit_id="$(git rev-parse <branch>)" -f path=<file> -F line=<line> -f side=RIGHT -F body=@<comment file>
-   ```
-
-   A finding on no line of the diff goes on the file, with `-f subject_type=file` in place of the line and the side, or, when the diff does not hold the file, in `gh pr comment`. Each comment is marked as `harness:shepherd` says under Posting on the PR.
-3. When an answer settles one, the body no longer lists it as open.
-
-A vulnerability in code already on the trunk is never written on a pull request: it is reported to the user in the session.
-
 ## Common Rationalizations
 
 | Rationalization | Reality |
@@ -67,7 +51,6 @@ A vulnerability in code already on the trunk is never written on a pull request:
 ## Red Flags
 
 - A layer pushed before every layer of the work ended its cycle.
-- A push held back for the user's answer on a finding.
 - A review started on a layer whose cycle has ended, without the user's request.
 - A range ending in `HEAD`.
 
@@ -75,5 +58,5 @@ A vulnerability in code already on the trunk is never written on a pull request:
 
 - [ ] One agent ran per review, four for a full cycle, each briefed with the range and the read-only line.
 - [ ] Every finding is fixed or left with its reason, and the PR body names each review that ran and what it changed.
-- [ ] Every open finding is in the PR body and in a comment on its line.
+- [ ] Every decision the user has to make has a GitHub line comment.
 - [ ] The full test suite passed after the last fix, on the layer and on every layer above it.
