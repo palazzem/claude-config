@@ -9,15 +9,11 @@ A versioned `~/.claude` that turns Claude Code into a disciplined engineer. Its 
     │
   PLAN       /plan                    ┐
     │                                 │
-  BUILD      /build                   │
+  BUILD      /build                   ├─ agent-skills
     │                                 │
-  SIMPLIFY   /code-simplify           ├─ agent-skills
-    │                                 │
-  REVIEW     /review                  │
-    │                                 │
-  GATE       /ship                    ┘
+  SIMPLIFY   /code-simplify           ┘
     │
-  CYCLE      /harness:review-layer    ── harness
+  REVIEW     /harness:review-layer    ── harness
     │
   STACK      /gh-stack:gh-stack       ── gh-stack
     │

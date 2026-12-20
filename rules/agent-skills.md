@@ -1,6 +1,6 @@
 # Rule: agent-skills Overrides
 
-This file holds every place this configuration replaces an `agent-skills` plugin default, except the spec workflow, which `sdlc.md` owns. Wherever a plugin skill or command names a path or behaviour listed here, this file wins. Future overrides of the same kind belong here, one section per concern.
+This file holds every place this configuration replaces an `agent-skills` plugin default, except the spec workflow, which `sdlc.md` owns, and the agents, which `agents.md` owns. Wherever a plugin skill or command names a path or behaviour listed here, this file wins. Future overrides of the same kind belong here, one section per concern.
 
 ## Run artifacts
 

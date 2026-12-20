@@ -44,7 +44,7 @@ The session plans, builds, and fixes. The plan and the task list on disk, never 
 Stop and put the question to the user, with what each way forward changes and a recommendation, whenever one of these appears in the plan, the build, or a review:
 
 - The plan or the spec conflicts with what the code, the platform, or its documentation shows.
-- The plan or the build adds a component — a layer, a tool, a module, a resource — the spec does not define. A layer cut again as the Layers rule allows is not one.
+- The plan or the build adds a component — a tool, a module, a resource — the spec does not define.
 - The spec does not settle a question, a test cannot be made to pass, or a build breaks with no obvious fix.
 - A step is high-risk or cannot be undone.
 
@@ -81,8 +81,7 @@ A stack of one is a stack in concept, but `gh-stack` needs two layers. This tabl
 
 - A second worktree for the run.
 - The plan presented to the user for approval, or a wait for approval after the spec's confirmation.
-- A layer, tool, module, or resource the spec does not define, planned or built without the user's answer.
-- A conflict between the spec and what the code, the platform, or its documentation shows, settled by the session alone.
+- A case listed under Stops, settled without the user's answer.
 - A task committed and not ticked.
 - `gh stack submit` for a layer of more than one commit.
 
