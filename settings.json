@@ -8,7 +8,8 @@
   "permissions": {
     "defaultMode": "auto",
     "allow": [
-      "Bash(npx ctx7@0.13.1:*)"
+      "Bash(npx ctx7@0.13.6 library -- *)",
+      "Bash(npx ctx7@0.13.6 docs -- *)"
     ]
   },
   "model": "opus",
