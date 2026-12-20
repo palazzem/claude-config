@@ -1,10 +1,10 @@
 # Rule: agent-skills Overrides
 
-This file holds every place this configuration replaces an `agent-skills` plugin default, except the spec workflow, which `sdlc.md` owns. Wherever a plugin skill or command names a path or behaviour listed here, this file wins. Future overrides of the same kind belong here, one section per concern.
+This file holds every place this configuration replaces an `agent-skills` plugin default, except the spec workflow, which `sdlc.md` owns, and the agents, which `agents.md` owns. Wherever a plugin skill or command names a path or behaviour listed here, this file wins. Future overrides of the same kind belong here, one section per concern.
 
 ## Run artifacts
 
-`<run-dir>` is `.claude/runs/<name>/` inside the run's worktree `.claude/worktrees/<name>`, `<name>` the spec issue's title in kebab-case. Agents write and read it; it is never presented to the user, staged, committed, or included in a PR. A run is in flight when its worktree exists.
+`<run-dir>` is `.claude/runs/<name>/` inside the run's worktree `.claude/worktrees/<name>`, `<name>` the spec issue's title in kebab-case, or, for work without a spec, the change's short name in kebab-case. Agents write and read it; it is never presented to the user, staged, committed, or included in a PR. A run is in flight when its worktree exists.
 
 The command that writes a run's first artifact — `/plan`, `/build`, `/build auto`, or `harness:deliver` — first opens the run's worktree from the main checkout: `git fetch origin`, `git worktree add --detach .claude/worktrees/<name> origin/<trunk>`, then `EnterWorktree` with its path. It is the run's only worktree, its HEAD stays detached until the bottom layer opens, and nothing of the run is written in the main checkout.
 
@@ -19,7 +19,7 @@ The check for an existing incomplete plan looks only at `<run-dir>`.
 
 ## Layers
 
-A plan is cut into layers, and a layer is one PR. Layers replace the phases in the plan template of `planning-and-task-breakdown`: tasks nest under the layer that ships them, and the checkpoint after a layer is its review, ticked once the review leaves nothing that blocks a merge.
+A plan is cut into layers, and a layer is one PR. Layers replace the phases in the plan template of `planning-and-task-breakdown`: tasks nest under the layer that ships them, and the checkpoint after a layer is its review cycle, ticked once the cycle ends.
 
 A layer holds one concern:
 
@@ -40,7 +40,7 @@ The plan ends with a **Boundaries** table, one row per boundary between adjacent
 
 - A plan with more than one layer always ships as a `gh-stack` stack, bottom first in dependency order — never one branch carrying several concerns. A single layer ships from the worktree's own branch.
 - `/build` and `/build auto` open the bottom layer's branch in the run's worktree before its first task: `git switch -c <branch>`. They commit each task on its layer's branch. In a stack, `gh stack init <branch>` adopts the bottom layer's branch and `gh stack add <branch>` opens each layer above it, before that layer's first task.
-- The builder cuts again only where it finds a boundary the plan missed: it ends the layer before the task that opens one and reports `SPLIT` with the row for the Boundaries table. The tasks left become the layer directly above, and the plan is updated to match.
+- The stack is cut again on two occasions only: the build finds a boundary the plan missed, and the layer ends before the task that opens it; or the from-scratch assessment finds code that belongs in another layer. The plan, when there is one, gets each new layer and its row in the Boundaries table.
 - Size is measured, `git diff --shortstat <base>...HEAD` against the branch the layer builds on, and reported in the hand-back. It never cuts.
 - A review that still finds a layer too large, or holding two concerns, goes to the user: an oversized PR is an exception.
 - The top layer's PR body ends with `Closes #<spec>`, plus `Closes #<n>` for the issue the spec solves; every other layer's ends with `Part of #<spec>`. Both issues close when the whole stack reaches the trunk.
@@ -53,27 +53,13 @@ The plan ends with a **Boundaries** table, one row per boundary between adjacent
 - The clean-baseline check runs in the worktree; anything uncommitted there stops the run.
 - The plan is not committed before the first task: artifacts never enter a PR.
 
-## Models and effort
-
-Each row's work runs in its subagent type, never inline. None means the subagent type's frontmatter decides.
-
-| Work | Subagent type | Model | Effort |
-|---|---|---|---|
-| Plan | `harness:planner` | None | None |
-| Spec simplification review | `general-purpose` | `fable` | `high` |
-| Layer review (`harness:deliver`) | `agent-skills:code-reviewer` | `fable` | `high` |
-| Final review (`harness:deliver`) | `agent-skills:code-reviewer` | `fable` | `high` |
-| Final review (`harness:deliver`) | `agent-skills:security-auditor` | `fable` | `high` |
-| Final review (`harness:deliver`) | `agent-skills:test-engineer` | `fable` | `high` |
-| Web performance audit (`/webperf`) | `agent-skills:web-performance-auditor` | `opus` | `high` |
-
 ## `source-driven-development`
 
 - `/build` and `/build auto` invoke it alongside `incremental-implementation` and `test-driven-development`; its own "When NOT to use" decides whether a task needs a lookup.
-- Its fetch step runs in the `harness:docs-researcher` agent, never inline: one agent per question, briefed with the library, the version from the dependency file, the question, and what is out of scope.
+- Its fetch step is a documentation lookup: one per question, briefed with the library, the version from the dependency file, the question, and what is out of scope.
 - One lookup per library, version, and question per session; reuse the earlier report.
 - Citations go in the conversation and the PR body, never in code comments.
-- A research request from the user uses the same agent and brief, without the skill.
+- A research request from the user is a documentation lookup with the same brief, without the skill.
 
 ## Other runs
 
