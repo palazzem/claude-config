@@ -75,6 +75,12 @@ To enable the plugins and keep each user's global rules out for everyone who wor
     "harness@palazzem": true,
     "agent-skills@palazzem": true,
     "gh-stack@palazzem": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx ctx7@0.13.6 library -- *)",
+      "Bash(npx ctx7@0.13.6 docs -- *)"
+    ]
   }
 }
 ```
@@ -85,7 +91,7 @@ In a clone of that repository, start `claude` once and trust the folder, then ru
 claude plugin install harness@palazzem --scope project
 ```
 
-The marketplace declaration is identical to the one in this repository's `settings.json`, so a project never re-points it. After a change to the harness is merged, run `claude plugin update harness@palazzem --scope project`, and the same for `agent-skills@palazzem` and `gh-stack@palazzem` when their pins moved.
+The marketplace declaration is identical to the one in this repository's `settings.json`, so a project never re-points it. After a change to the harness is merged, run `claude plugin update harness@palazzem --scope project`, and the same for `agent-skills@palazzem` and `gh-stack@palazzem` when their pins moved. The `allow` rules let `harness:docs-researcher` run its two lookup commands, at the version the agent pins: when a harness update changes that version, replace the rules. Keep the `--`: without it, an option could send a query to another server.
 
 `claudeMdExcludes` matches absolute paths, so the two globs drop `~/.claude/rules/` on Linux and macOS for every user, while the project's own `.claude/rules/` still loads. The project carries the rules it follows in its own `.claude/rules/`. Check what loads with `/memory`.
 
