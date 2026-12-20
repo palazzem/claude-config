@@ -37,7 +37,7 @@ The session plans, builds, and fixes. The plan and the task list on disk, never 
    4. **Review.** Invoke `harness:review-layer`, then tick the checkpoint.
 4. **Publish.** `<title>` comes from the plan, `<body>` is `<run-dir>/pr/<branch>.md`, ending with the issue references the Layers rule names. The commands are in One Layer or Several.
 5. **Watch.** In the same turn, invoke `harness:shepherd`: one watch covers every layer published.
-6. **Hand back.** Once the monitor is armed, report to the user: the PRs, each with its size; each success criterion of the spec as met or unmet, with its evidence; where a layer differs from the plan; every review finding left, with the reason; and every layer no agent reviewed.
+6. **Hand back.** Once the monitor is armed, report to the user: the PRs, each with its size; each success criterion of the spec as met or unmet, with its evidence; where a layer differs from the plan; and every review finding left, with the reason.
 
 ### Stops
 

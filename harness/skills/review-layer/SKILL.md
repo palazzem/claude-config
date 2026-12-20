@@ -1,6 +1,6 @@
 ---
 name: review-layer
-description: Takes one written layer, the change behind one pull request, through its single cycle of agent reviews, with every finding fixed or answered. Use once a layer is written and before its pull request is published, with or without a spec. Not for a pull request already published, unless the user asks for its review cycle again.
+description: Takes one written layer, the change behind one pull request, through its single cycle of agent reviews, with every finding fixed or answered. Use once a layer is written and before it is pushed, with or without a spec, also when it joins a stack already published. Not for a layer whose cycle has ended, unless the user asks.
 ---
 
 # Review Layer
@@ -12,7 +12,7 @@ Agents review a layer once, between its last commit and its pull request. The or
 ## When to Use
 
 - A layer is written, its tests pass, its PR body file is written, and it is not pushed. With several layers, bottom first: a layer's cycle ends before the next one's starts.
-- Not after publication, unless the user asks. A request for one review runs that one alone, with its fixes.
+- Not for a layer whose cycle has ended, unless the user asks. A request for one review runs that one alone, with its fixes.
 
 ## Workflow
 
@@ -49,8 +49,8 @@ Each finding is fixed, or left with the reason. One that would block a merge is 
 
 ## Red Flags
 
-- A review started on a published pull request without the user's request.
-- The same review run twice on one layer.
+- A layer pushed before its cycle ended.
+- A review started on a layer whose cycle has ended, without the user's request.
 - A range ending in `HEAD`.
 
 ## Verification

@@ -9,10 +9,11 @@
 
 ## Reviews
 
-- Every layer, whatever its tree, goes through `harness:review-layer` once, before it is pushed, except a layer added to a stack already published, which is reported to me as not reviewed. Once a PR is published, no agent reviews its code unless I ask, whatever the reason for a change: my feedback, a CI fix, or a rebase. The session still runs the full test suite and the linters before it pushes, and rewrites the body with `gh pr edit --body-file`.
+- Every layer goes through `harness:review-layer`, its security review included, before it is pushed: whatever its tree, and also when it joins a stack already published.
+- The cycle runs once. When its findings are handled, no agent reviews that layer again unless I ask, whatever changes it afterwards: my feedback, a CI fix, or a rebase. Before each later push the session runs the full test suite and the linters, and it keeps the PR body current with `gh pr edit --body-file`.
 - A secret or personal data found in a commit is removed from the branch's history, never by a later commit.
 - A security finding left unfixed stays in the chat, never in a PR, an issue, or a commit.
-- Before anything is pushed, I get a short summary in plain words of every security finding of medium severity or above, each fixed or left with its reason, none set apart as accepted; the push does not wait for an answer. Never the full report, a low or informational finding, or a reference code.
+- Before a layer is first pushed, I get a short summary in plain words of every security finding of medium severity or above, each fixed or left with its reason, none set apart as accepted. The push waits for my answer only when a finding that would block a merge is left. Never the full report, a low or informational finding, or a reference code.
 
 ## Spec
 

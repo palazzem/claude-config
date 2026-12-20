@@ -105,7 +105,7 @@ For that session it replaces the installed `harness`, in any project. Run `/relo
 | --- | --- | --- |
 | Define what to build | `/spec` | Spec before code |
 | Run everything after `/spec` in one pass | `/harness:deliver` | Build and review once per PR |
-| Review a PR's change before it is published | `/harness:review-layer` | Agents review once, then a human does |
+| Review a PR's change before it is pushed | `/harness:review-layer` | Agents review once, then a human does |
 | Plan how to build it | `/plan` | One PR per concern, atomic tasks |
 | Build incrementally | `/build` | One slice at a time |
 | Split a change into dependent PRs | `/gh-stack:gh-stack` | One concern per PR, reviewed in order |
@@ -134,7 +134,7 @@ Skills also activate on their own: a build task that touches a library is checke
 │   │   └── docs-researcher.md         # One documentation question per call, Context7-backed, quoted and cited
 │   └── skills/
 │       ├── deliver/                   # Spec to published PRs: one plan, then build and review per layer
-│       ├── review-layer/              # The one cycle of agent reviews a layer gets before its PR is published
+│       ├── review-layer/              # The one cycle of agent reviews a layer gets before it is pushed
 │       ├── shepherd/                  # Watch an open PR and every open layer of its stack until a human merges or closes them
 │       ├── inference-tracing/         # Trace another session's transcripts into a timing report, published as an Artifact
 │       └── reflect/                   # Triage memories, promote lessons into rules, prune after merge
