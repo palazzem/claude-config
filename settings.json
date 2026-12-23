@@ -69,6 +69,9 @@
     },
     "claude-opus-4-7": {
       "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-6": {
+      "autoCompactWindow": 1000000
     }
   },
   "promptSuggestionEnabled": false,
@@ -86,6 +89,7 @@
   "skipWorkflowUsageWarning": true,
   "verbose": false,
   "autoCompactEnabled": true,
+  "precomputeCompactionEnabled": false,
   "idleCompaction": false,
   "switchModelsOnFlag": false,
   "autoContinueAtUsageLimit": true,
@@ -93,6 +97,5 @@
   "crossSessionInbound": "refuse",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "useAutoModeDuringPlan": true,
-  "precomputeCompactionEnabled": false
+  "useAutoModeDuringPlan": true
 }
